@@ -125,7 +125,56 @@ footer a:hover{color:#fff!important}
 .map>*{position:relative;z-index:1}
 @media(max-width:850px){.hero{grid-template-columns:1fr!important;padding:60px 7vw 80px!important}.hero-photo{height:440px!important;margin:0 18px!important}.hero h1{font-size:clamp(56px,11vw,82px)!important}.split img{height:420px!important}}
 @media(max-width:540px){.hero{padding:48px 6vw 68px!important}.hero-photo{height:350px!important}.photo-note{left:-10px!important;bottom:18px!important}.gallery{grid-template-rows:170px 170px!important}.person img{height:350px!important}}
-</style>
+
+/* INTERACTIVE SALON EXPERIENCE */
+:root{--accent:#70263b;--accent-light:#b77c89}
+footer .credit,footer .devunion{display:none!important}
+.footer-inner,.foot{justify-content:space-between}
+.hero{isolation:isolate}
+.hero:after{content:"";position:absolute;z-index:-1;right:-8vw;top:7%;width:44vw;height:44vw;border:1px solid rgba(112,38,59,.12);border-radius:50%;box-shadow:0 0 0 32px rgba(112,38,59,.025),0 0 0 75px rgba(112,38,59,.02);pointer-events:none}
+.hero-photo{isolation:isolate}
+.hero-photo:after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(145deg,transparent 58%,rgba(36,18,26,.17));pointer-events:none}
+.hero-photo img{animation:photoReveal 1.15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes photoReveal{from{opacity:0;transform:scale(1.055)}to{opacity:1;transform:scale(1)}}
+.eyebrow{position:relative}
+.section-title{position:relative}
+.btn,.navcall{position:relative;overflow:hidden}
+.btn:before,.navcall:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.25) 48%,transparent 72%);transform:translateX(-130%);transition:transform .65s}
+.btn:hover:before,.navcall:hover:before{transform:translateX(130%)}
+.price-card,.person,.team article,.content{transition:transform .35s ease,box-shadow .35s ease}
+.price-card:hover,.person:hover,.team article:hover{transform:translateY(-5px);box-shadow:0 25px 65px rgba(44,23,30,.11)!important}
+.gallery img{cursor:zoom-in}
+.gallery img:hover{filter:saturate(1.08) contrast(1.05);transform:scale(1.025)}
+.form-panel{background:#fffaf7;border:1px solid rgba(112,38,59,.16);padding:clamp(23px,4vw,42px);box-shadow:0 22px 65px rgba(44,23,30,.07);position:relative;overflow:hidden}
+.form-panel:before{content:"";position:absolute;right:-80px;top:-95px;width:210px;height:210px;border:1px solid rgba(112,38,59,.15);border-radius:50%;box-shadow:0 0 0 22px rgba(112,38,59,.025),0 0 0 48px rgba(112,38,59,.02);pointer-events:none}
+.form-panel>*{position:relative}
+.form-panel h3{font:400 31px/1.15 var(--serif);color:var(--wine);margin:0 0 8px}
+.form-intro{font-size:13px;color:var(--muted);margin:0 0 25px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--wine)}
+.field input,.field select,.field textarea{width:100%;border:1px solid #d9c9cc;background:#fffdfb;border-radius:2px;padding:13px 14px;font:13px var(--sans);color:var(--ink);outline:none;transition:border .2s,box-shadow .2s,background .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--wine);box-shadow:0 0 0 3px rgba(112,38,59,.09);background:white}
+.field textarea{min-height:110px;resize:vertical}
+.form-consent{display:flex;align-items:flex-start;gap:10px;font-size:11px;color:var(--muted);line-height:1.55;margin:18px 0}
+.form-consent input{accent-color:var(--wine);margin-top:3px}
+.form-submit{width:100%;border:0;cursor:pointer}
+.form-status{font-size:12px;color:var(--wine);margin-top:12px;min-height:18px}
+.form-note{font-size:10px;color:var(--muted);margin:13px 0 0;line-height:1.5}
+.contact-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(28px,6vw,80px);align-items:start}
+.contact-aside{position:relative}
+.contact-aside:after{content:"";display:block;width:100%;height:4px;margin-top:30px;background:linear-gradient(90deg,var(--wine),#d8b8bf 65%,transparent)}
+.job-form{margin-top:38px}
+.form-success{display:none;padding:14px 16px;background:#f0e8e7;border-left:3px solid var(--wine);font-size:12px;color:var(--wine);margin-top:15px}
+@media(max-width:850px){.contact-layout{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-panel{padding:23px 18px}.hero:after{width:80vw;height:80vw;right:-30vw}}
+
+header.is-scrolled{box-shadow:0 12px 35px rgba(35,20,25,.09)}
+.motion-item{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.motion-item.motion-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.motion-item{opacity:1;transform:none;transition:none}.hero-photo img{animation:none}}
+ @media(max-width:850px){.contact-layout{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <div class="topline"></div>
@@ -166,11 +215,30 @@ footer a:hover{color:#fff!important}
 <article class="person reveal"><img src="https://friseur-bettina-dobler.de/wp-content/uploads/2022/02/Kasal-Brettraeger-e1644784844477-300x226.jpg" alt="Fatos Kasal-Bretträger"><h3>Fatos Kasal-Bretträger</h3><p>Verwöhnt große und kleine Kunden, Friseurmeisterin, zupft Augenbrauen mit dem Faden und schneidet den coolsten Bob.</p><span class="tag">Schwerpunkt: Cut & Style</span></article>
 </div></div></section>
 <section class="jobs" id="jobs"><div class="wrap reveal"><div class="eyebrow">Karriere</div><h2 class="section-title">Köpfchen für Köpfe gesucht.</h2><p>Wir sind immer auf der Suche nach jungen Talenten oder erfahrenen Friseuren, die in einer herzlichen Atmosphäre arbeiten möchten. Der Salon ist inhabergeführt. Insgesamt drei Stylisten mit jahrzehntelanger Erfahrung im Friseurgeschäft sind dort mit viel Kreativität und handwerklichem Know-how tätig.</p><p>Unser Salon ist modern, innovativ und gut eingeführt und verfügt über einen großen langjährigen Kundenstamm. Wir bieten das ganze Repertoire eines zeitgemäßen Salons und freuen uns daran, dass unsere zufriedenen Kunden uns ihre Köpfe immer wieder anvertrauen.</p><p>Uns macht das Arbeiten riesig viel Spaß und unser Arbeitsmotto ist immer wieder ein fröhliches „Juhuuu!“</p><p>Bei Interesse an einer Mitarbeit, nehmen Sie doch bitte Kontakt mit uns auf.</p><a class="btn" href="mailto:info@friseur-bettina-dobler.de">Kontakt aufnehmen</a></div></section>
-<section class="contact" id="kontakt"><div class="wrap contact-grid"><div><div class="eyebrow">Wir sind für Sie da</div><h2 class="section-title">Wir freuen uns<br>auf Sie.</h2><p class="bodycopy">Bitte vereinbaren Sie einen Termin mit uns!</p><div class="contact-details"><div class="detail"><strong>Adresse</strong><span>Friseur Bettina Dobler<br>Helfferichstraße 2<br>70192 Stuttgart</span></div><div class="detail"><strong>Telefon</strong><a href="tel:+49711251937">0711 251937</a></div><div class="detail"><strong>Öffnungszeiten</strong><span>Di–Fr 10–19 Uhr<br>Sa 9–15 Uhr<br>So & Mo geschlossen</span></div><div class="detail"><strong>E-Mail</strong><a href="mailto:info@friseur-bettina-dobler.de">info@friseur-bettina-dobler.de</a></div></div></div><div class="map"><p>Am Stuttgarter Killesberg.</p><span class="bodycopy">Helfferichstraße 2 · 70192 Stuttgart</span><a style="margin-top:22px" href="https://www.google.com/maps/search/?api=1&query=Helfferichstraße+2,+70192+Stuttgart" target="_blank" rel="noopener">Route planen</a></div></div></section>
+<section class="contact" id="kontakt"><div class="wrap contact-layout"><div class="contact-aside"><div class="eyebrow">Ihr nächster Salonbesuch</div><h2 class="section-title">Zeit für etwas Neues?</h2><p class="lead">Wir freuen uns auf Ihre Nachricht.</p><p class="bodycopy">Senden Sie uns Ihre Terminwünsche. Wir melden uns persönlich bei Ihnen, um den Termin abzustimmen. Ihre Anfrage ist noch keine verbindliche Terminbestätigung.</p><div class="contact-details"><div class="detail"><strong>Adresse</strong><span>Friseur Bettina Dobler<br>Helfferichstraße 2<br>70192 Stuttgart</span></div><div class="detail"><strong>Telefon</strong><a href="tel:+49711251937">0711 251937</a></div><div class="detail"><strong>Öffnungszeiten</strong><span>Di–Fr 10–19 Uhr<br>Sa 9–15 Uhr<br>So & Mo geschlossen</span></div><div class="detail"><strong>E-Mail</strong><a href="mailto:info@friseur-bettina-dobler.de">info@friseur-bettina-dobler.de</a></div></div><div class="map" style="margin-top:32px;min-height:190px"><p>Am Stuttgarter Killesberg.</p><span class="bodycopy">Helfferichstraße 2 · 70192 Stuttgart</span><a style="margin-top:16px" href="https://www.google.com/maps/search/?api=1&query=Helfferichstraße+2,+70192+Stuttgart" target="_blank" rel="noopener">Route planen</a></div></div><div class="form-panel"><h3>Termin- & Kontaktanfrage</h3><p class="form-intro">Ein paar Angaben genügen. Wir melden uns schnellstmöglich zurück.</p><form action="https://formsubmit.co/info@friseur-bettina-dobler.de" method="POST" data-ajax-form><input type="hidden" name="_subject" value="Neue Terminanfrage über die Website"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" style="display:none"><div class="form-grid"><div class="field"><label for="booking-name">Ihr Name *</label><input id="booking-name" name="Name" autocomplete="name" required placeholder="Vor- und Nachname"></div><div class="field"><label for="booking-email">E-Mail-Adresse *</label><input id="booking-email" name="E-Mail" type="email" autocomplete="email" required placeholder="name@beispiel.de"></div><div class="field"><label for="booking-phone">Telefon</label><input id="booking-phone" name="Telefon" type="tel" autocomplete="tel" placeholder="Ihre Telefonnummer"></div><div class="field"><label for="booking-service">Gewünschter Service</label><select id="booking-service" name="Gewünschter Service"><option value="">Bitte auswählen</option><option>Damenschnitt & Styling</option><option>Herrenschnitt</option><option>Farbe & Coloration</option><option>Strähnen</option><option>Beauty & Augenbrauen</option><option>Junior-Schnitt</option><option>Beratung / Sonstiges</option></select></div><div class="field"><label for="booking-date">Wunschtermin</label><input id="booking-date" name="Wunschtermin" type="date"></div><div class="field"><label for="booking-time">Uhrzeit</label><select id="booking-time" name="Wunschzeit"><option value="">Flexibel</option><option>Vormittags</option><option>Mittags</option><option>Nachmittags</option><option>Abends (Di–Fr)</option></select></div><div class="field full"><label for="booking-message">Ihre Nachricht</label><textarea id="booking-message" name="Nachricht" placeholder="Gibt es etwas, das wir vorab wissen sollten?"></textarea></div></div><label class="form-consent"><input type="checkbox" name="Datenschutzhinweis" value="Akzeptiert" required><span>Ich habe die <a href="datenschutz.html" style="text-decoration:underline">Datenschutzhinweise</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu. *</span></label><button class="btn form-submit" type="submit">Anfrage senden</button><p class="form-note">* Pflichtfelder. Bitte beachten Sie: Die Anfrage ist erst nach unserer persönlichen Rückmeldung bestätigt.</p></form></div></div></section>
 <section class="legal"><div class="wrap"><p>Alle rechtlichen Angaben und die vollständige Datenschutzerklärung finden Sie auf den eigenen Unterseiten.</p><p><a href="impressum.html">Impressum ansehen</a> · <a href="datenschutz.html">Datenschutzerklärung lesen</a></p></div></section>
 </main>
-<footer><div class="footer-inner"><span>© <span id="year"></span> Friseur Bettina Dobler · Stuttgart</span><div class="footer-links"><a href="philosophie.html">Philosophie</a><a href="salon.html">Salon</a><a href="preise.html">Preise</a><a href="team.html">Team</a><a href="jobs.html">Jobs</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div><span class="devunion"><img src="https://raw.githubusercontent.com/DEVUnion-by-Adam/DEVUnion-by-Adam/main/assets/devunion-hero.svg" alt="DEVUnion – United by code. Built together."> <span>Website gestaltet und entwickelt von <strong>DEVUnion</strong></span></span></div></footer>
+<footer><div class="footer-inner"><span>© <span id="year"></span> Friseur Bettina Dobler · Stuttgart</span><div class="footer-links"><a href="philosophie.html">Philosophie</a><a href="salon.html">Salon</a><a href="preise.html">Preise</a><a href="team.html">Team</a><a href="jobs.html">Jobs</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></div></footer>
 <script>
 const menu=document.getElementById('menubtn'),links=document.getElementById('navlinks');menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));document.getElementById('year').textContent=new Date().getFullYear();const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
-</body></html>
+
+<script>
+(()=> {
+ const header=document.querySelector('header');
+ const updateHeader=()=>header&&header.classList.toggle('is-scrolled',window.scrollY>18);
+ updateHeader();window.addEventListener('scroll',updateHeader,{passive:true});
+ const revealTargets=document.querySelectorAll('.content,.team article,.gallery img,.form-panel,.page>.eyebrow,.page>h1,.page>.lead');
+ if('IntersectionObserver' in window){
+  revealTargets.forEach(el=>el.classList.add('motion-item'));
+  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('motion-in');io.unobserve(entry.target)}}),{threshold:.12});
+  revealTargets.forEach(el=>io.observe(el));
+ }
+ document.querySelectorAll('form[data-ajax-form]').forEach(form=>{
+  form.addEventListener('submit',()=>{
+   const button=form.querySelector('[type="submit"]');
+   if(button){button.dataset.original=button.textContent;button.textContent='Wird gesendet …';button.disabled=true;}
+  });
+ });
+})();
+</script></body></html>

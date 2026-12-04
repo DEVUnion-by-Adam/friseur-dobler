@@ -65,10 +65,78 @@ footer a:hover{color:#fff!important}
  .team article img{height:330px!important}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* INTERACTIVE SALON EXPERIENCE */
+:root{--accent:#70263b;--accent-light:#b77c89}
+footer .credit,footer .devunion{display:none!important}
+.footer-inner,.foot{justify-content:space-between}
+.hero{isolation:isolate}
+.hero:after{content:"";position:absolute;z-index:-1;right:-8vw;top:7%;width:44vw;height:44vw;border:1px solid rgba(112,38,59,.12);border-radius:50%;box-shadow:0 0 0 32px rgba(112,38,59,.025),0 0 0 75px rgba(112,38,59,.02);pointer-events:none}
+.hero-photo{isolation:isolate}
+.hero-photo:after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(145deg,transparent 58%,rgba(36,18,26,.17));pointer-events:none}
+.hero-photo img{animation:photoReveal 1.15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes photoReveal{from{opacity:0;transform:scale(1.055)}to{opacity:1;transform:scale(1)}}
+.eyebrow{position:relative}
+.section-title{position:relative}
+.btn,.navcall{position:relative;overflow:hidden}
+.btn:before,.navcall:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.25) 48%,transparent 72%);transform:translateX(-130%);transition:transform .65s}
+.btn:hover:before,.navcall:hover:before{transform:translateX(130%)}
+.price-card,.person,.team article,.content{transition:transform .35s ease,box-shadow .35s ease}
+.price-card:hover,.person:hover,.team article:hover{transform:translateY(-5px);box-shadow:0 25px 65px rgba(44,23,30,.11)!important}
+.gallery img{cursor:zoom-in}
+.gallery img:hover{filter:saturate(1.08) contrast(1.05);transform:scale(1.025)}
+.form-panel{background:#fffaf7;border:1px solid rgba(112,38,59,.16);padding:clamp(23px,4vw,42px);box-shadow:0 22px 65px rgba(44,23,30,.07);position:relative;overflow:hidden}
+.form-panel:before{content:"";position:absolute;right:-80px;top:-95px;width:210px;height:210px;border:1px solid rgba(112,38,59,.15);border-radius:50%;box-shadow:0 0 0 22px rgba(112,38,59,.025),0 0 0 48px rgba(112,38,59,.02);pointer-events:none}
+.form-panel>*{position:relative}
+.form-panel h3{font:400 31px/1.15 var(--serif);color:var(--wine);margin:0 0 8px}
+.form-intro{font-size:13px;color:var(--muted);margin:0 0 25px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--wine)}
+.field input,.field select,.field textarea{width:100%;border:1px solid #d9c9cc;background:#fffdfb;border-radius:2px;padding:13px 14px;font:13px var(--sans);color:var(--ink);outline:none;transition:border .2s,box-shadow .2s,background .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--wine);box-shadow:0 0 0 3px rgba(112,38,59,.09);background:white}
+.field textarea{min-height:110px;resize:vertical}
+.form-consent{display:flex;align-items:flex-start;gap:10px;font-size:11px;color:var(--muted);line-height:1.55;margin:18px 0}
+.form-consent input{accent-color:var(--wine);margin-top:3px}
+.form-submit{width:100%;border:0;cursor:pointer}
+.form-status{font-size:12px;color:var(--wine);margin-top:12px;min-height:18px}
+.form-note{font-size:10px;color:var(--muted);margin:13px 0 0;line-height:1.5}
+.contact-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(28px,6vw,80px);align-items:start}
+.contact-aside{position:relative}
+.contact-aside:after{content:"";display:block;width:100%;height:4px;margin-top:30px;background:linear-gradient(90deg,var(--wine),#d8b8bf 65%,transparent)}
+.job-form{margin-top:38px}
+.form-success{display:none;padding:14px 16px;background:#f0e8e7;border-left:3px solid var(--wine);font-size:12px;color:var(--wine);margin-top:15px}
+@media(max-width:850px){.contact-layout{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-panel{padding:23px 18px}.hero:after{width:80vw;height:80vw;right:-30vw}}
+
+header.is-scrolled{box-shadow:0 12px 35px rgba(35,20,25,.09)}
+.motion-item{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.motion-item.motion-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.motion-item{opacity:1;transform:none;transition:none}.hero-photo img{animation:none}}
 </style></head><body><div class="topline"></div><header><nav><a class="brand" href="index.html"><span class="mark">bd</span><span>Bettina Dobler<small>FRISEUR · STUTTGART-KILLESBERG</small></span></a><button class="toggle" aria-label="Menü öffnen" onclick="document.querySelector('nav .links').classList.toggle('open')">☰</button><div class="links"><a href="index.html">Startseite</a><a href="philosophie.html">Philosophie</a><a href="salon.html">Salon</a><a href="preise.html">Service & Preise</a><a href="team.html">Team</a><a href="jobs.html">Jobs</a><a href="index.html#kontakt">Kontakt</a></div></nav></header><main class="page"><div class="eyebrow">Unser Angebot</div><h1>Service und Preise</h1><p class="lead">Unsere Service- und Preistabelle</p><div class="content"><p>Der Salon deckt das ganze moderne Spektrum ab, vom klassischen Schnitt, über Färben, Wellen, Tönen, Frisieren auf Wunsch modern, klassisch oder innovativ.</p><p>Alle Stylingprodukte und Spezialshampoos sind im Preis enthalten.</p><p>Folgende Tabelle zeigt eine Übersicht der aktuellen Serviceangebote und Preise.</p><p>Gerne werden nach Absprache auch spezielle Stylings ausgeführt, z.B. Braut-Styling, Styling für Castings oder Fotografentermine.</p><p>Die Preise verstehen sich inklusive Mehrwertsteuer, sind transparent und kundenfreundlich.</p>
 <h2>Herren</h2><table class="price-table"><tr><td>Trockenhaarschnitt</td><td>37 EUR</td></tr><tr><td>Nasshaarschnitt</td><td>42 EUR</td></tr><tr><td>Grauservice mit Schnitt</td><td>58 EUR</td></tr></table>
 <h2>Damen</h2><h3>Kurzhaar</h3><table class="price-table"><tr><td>Waschen, Legen</td><td>37 EUR</td></tr><tr><td>Waschen, Föhnen</td><td>37 EUR</td></tr><tr><td>Waschen, Schneiden, Legen</td><td>62 EUR</td></tr><tr><td>Waschen, Schneiden, Föhnen</td><td>62 EUR</td></tr><tr><td>Dauerwelle mit Schnitt und Legen/Föhnen</td><td>99 EUR</td></tr><tr><td>Neuhaarschnitte (extra)</td><td>10 EUR</td></tr><tr><td>Haarkur zum Auswaschen (extra)</td><td>8 EUR</td></tr></table>
 <h3>Farbe</h3><table class="price-table"><tr><td>Freihandtechnik mit Schnitt</td><td>ab 260 EUR*</td></tr><tr><td>Ansatzfärbung normales Haar</td><td>44 EUR</td></tr><tr><td>Ansatzfärbung dickes Haar</td><td>46 EUR</td></tr><tr><td>Ansatzfärbung und Längenauffrischung</td><td>59 EUR</td></tr><tr><td>Shinefinity</td><td>20 - 30 EUR*</td></tr><tr><td>Haarkur zum Auswaschen (extra)</td><td>8 EUR</td></tr></table>
 <h3>Langhaar</h3><table class="price-table"><tr><td>Waschen, Legen</td><td>39 EUR</td></tr><tr><td>Waschen, Föhnen</td><td>39 EUR</td></tr><tr><td>Waschen, Schneiden, Legen</td><td>64 EUR</td></tr><tr><td>Waschen, Schneiden, Föhnen</td><td>69 EUR</td></tr><tr><td>Langhaarstufenschnitt</td><td>ab 77 EUR*</td></tr><tr><td>Dauerwelle mit Schnitt und Legen/Föhnen</td><td>104 EUR</td></tr><tr><td>Neuhaarschnitte (extra)</td><td>10 EUR</td></tr><tr><td>Haarkur zum Auswaschen (extra)</td><td>8 EUR</td></tr></table>
 <h3>Strähnen & Beauty</h3><table class="price-table"><tr><td>Kurzhaar</td><td>56 EUR</td></tr><tr><td>Mittellang</td><td>60 EUR</td></tr><tr><td>Langhaar</td><td>ab 80 EUR*</td></tr><tr><td>Strähnen mit Abmattierung und Schnitt</td><td>ab 140 EUR*</td></tr><tr><td>Augenbrauen färben</td><td>12 EUR</td></tr><tr><td>Wimpern färben</td><td>19 EUR</td></tr><tr><td>Wimpern und Augenbrauen färben</td><td>31 EUR</td></tr><tr><td>Augenbrauen gezupft Fadentechnik</td><td>13 EUR</td></tr></table>
-<h2>Juniors</h2><h3>Boys</h3><table class="price-table"><tr><td>mit Waschen extra</td><td>5 EUR</td></tr><tr><td>bis 14 Jahre</td><td>31 EUR</td></tr><tr><td>14 bis 17 Jahre</td><td>37 EUR</td></tr><tr><td>Welle mit Schnitt</td><td>ab 78 EUR</td></tr></table><h3>Girls</h3><table class="price-table"><tr><td>mit Waschen extra</td><td>5 EUR</td></tr><tr><td>bis 12 Jahre</td><td>31 EUR</td></tr><tr><td>12 bis 14 Jahre</td><td>49 EUR</td></tr><tr><td>14 bis 17 Jahre</td><td>59 EUR</td></tr><tr><td>Langhaarstufenschnitt</td><td>ab 69 EUR*</td></tr></table><p>* nach Aufwand</p><p>Stand April 2026</p></div></main><footer><div class="foot"><div>© Friseur Bettina Dobler · Stuttgart-Killesberg</div><div class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutzerklärung</a></div><div class="credit"><img src="https://raw.githubusercontent.com/DEVUnion-by-Adam/DEVUnion-by-Adam/main/assets/devunion-hero.svg" alt="DEVUnion"><span>Website gestaltet und entwickelt von <b>DEVUnion</b></span></div></div></footer></body></html>
+<h2>Juniors</h2><h3>Boys</h3><table class="price-table"><tr><td>mit Waschen extra</td><td>5 EUR</td></tr><tr><td>bis 14 Jahre</td><td>31 EUR</td></tr><tr><td>14 bis 17 Jahre</td><td>37 EUR</td></tr><tr><td>Welle mit Schnitt</td><td>ab 78 EUR</td></tr></table><h3>Girls</h3><table class="price-table"><tr><td>mit Waschen extra</td><td>5 EUR</td></tr><tr><td>bis 12 Jahre</td><td>31 EUR</td></tr><tr><td>12 bis 14 Jahre</td><td>49 EUR</td></tr><tr><td>14 bis 17 Jahre</td><td>59 EUR</td></tr><tr><td>Langhaarstufenschnitt</td><td>ab 69 EUR*</td></tr></table><p>* nach Aufwand</p><p>Stand April 2026</p></div></main><footer><div class="foot"><div>© Friseur Bettina Dobler · Stuttgart-Killesberg</div><div class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutzerklärung</a></div></div></footer>
+<script>
+(()=> {
+ const header=document.querySelector('header');
+ const updateHeader=()=>header&&header.classList.toggle('is-scrolled',window.scrollY>18);
+ updateHeader();window.addEventListener('scroll',updateHeader,{passive:true});
+ const revealTargets=document.querySelectorAll('.content,.team article,.gallery img,.form-panel,.page>.eyebrow,.page>h1,.page>.lead');
+ if('IntersectionObserver' in window){
+  revealTargets.forEach(el=>el.classList.add('motion-item'));
+  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('motion-in');io.unobserve(entry.target)}}),{threshold:.12});
+  revealTargets.forEach(el=>io.observe(el));
+ }
+ document.querySelectorAll('form[data-ajax-form]').forEach(form=>{
+  form.addEventListener('submit',()=>{
+   const button=form.querySelector('[type="submit"]');
+   if(button){button.dataset.original=button.textContent;button.textContent='Wird gesendet …';button.disabled=true;}
+  });
+ });
+})();
+</script></body></html>

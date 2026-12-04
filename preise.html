@@ -124,6 +124,40 @@ body.lightbox-open{overflow:hidden}
 .hero-ornament path{fill:none;stroke:#9b5365;stroke-width:1.1;stroke-dasharray:900;stroke-dashoffset:900;animation:drawOrnament 2.4s .35s ease forwards}
 .hero-ornament circle{fill:#9b5365;opacity:.55}
 @keyframes drawOrnament{to{stroke-dashoffset:0}}
+
+/* RESPONSIVE STABILITY PATCH */
+html{max-width:100%;overflow-x:clip}body{width:100%;max-width:100%;overflow-x:clip}
+img,svg,video,iframe{max-width:100%}img{height:auto}
+main,section,footer,header,nav,.wrap,.page,.content,.contact-layout,.contact-grid,.intro-grid,.split,.team,.gallery,.form-panel{min-width:0}
+h1,h2,h3,p,li,a,span{overflow-wrap:break-word}
+nav{position:relative;width:100%;min-width:0}.links{min-width:0}
+button,input,select,textarea{font:inherit;max-width:100%}
+.field input,.field select,.field textarea{min-width:0}.price-table{width:100%;max-width:100%;border-collapse:collapse}
+.content{overflow-wrap:anywhere}footer .foot,footer .footer-inner{width:100%;max-width:1320px}
+.image-lightbox{z-index:9999}.image-lightbox img{width:auto;height:auto;max-width:92vw;max-height:84vh;object-fit:contain}
+.lightbox-close{z-index:2;display:grid;place-items:center;line-height:1}
+.hero-photo,.hero-copy,.intro-grid>*,.contact-layout>*{min-width:0}
+.hero-photo img,.split img,.gallery img,.team img,.person img{display:block;max-width:100%}
+.form-panel{width:100%;min-width:0}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field.full{grid-column:1/-1}.form-consent{min-width:0}.form-consent input{flex:0 0 auto}.form-consent label{min-width:0}
+@media(max-width:1050px){
+ nav{gap:14px!important}.links{gap:14px!important}.navcall{display:none!important}
+ .menu,.toggle{display:grid!important;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid rgba(112,38,59,.2)!important;border-radius:3px;background:#fffaf7!important;color:var(--wine)!important;cursor:pointer;z-index:12}
+ nav .links{display:none!important;position:absolute!important;top:calc(100% + 1px)!important;left:0!important;right:0!important;width:100%!important;max-height:calc(100dvh - 90px);overflow-y:auto!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:12px 6vw 20px!important;background:#fffaf7!important;border:1px solid rgba(112,38,59,.14)!important;box-shadow:0 18px 35px rgba(35,20,25,.14)!important;z-index:20!important}
+ nav .links.open{display:flex!important}nav .links a{display:block;padding:13px 0!important;border-bottom:1px solid rgba(112,38,59,.09)}
+}
+@media(min-width:1051px){.menu,.toggle{display:none!important}nav .links{display:flex!important;position:static!important;max-height:none!important;overflow:visible!important}}
+@media(max-width:850px){.hero{min-width:0}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-layout{grid-template-columns:minmax(0,1fr)}.intro-grid,.split{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:600px){
+ .team,.gallery{grid-template-columns:minmax(0,1fr)!important}.form-grid{grid-template-columns:minmax(0,1fr)!important}.field.full{grid-column:auto}
+ .form-panel{padding:22px 17px!important}.page{padding-left:6vw!important;padding-right:6vw!important}.content{padding:24px 18px!important}
+ .price-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.price-table th,.price-table td{padding:12px 10px!important}
+ .foot,.footer-inner{gap:14px!important}.legal{flex-wrap:wrap;gap:12px!important}
+ .image-lightbox{padding:16px}.image-lightbox img{max-width:calc(100vw - 32px);max-height:78vh}.lightbox-close{top:12px;right:12px;width:42px;height:42px}
+ .hero-photo{margin-left:0!important;margin-right:0!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.motion-item{opacity:1!important;transform:none!important}}
+
 </style></head><body><div class="topline"></div><header><nav><a class="brand" href="index.html"><span class="mark">bd</span><span>Bettina Dobler<small>FRISEUR · STUTTGART-KILLESBERG</small></span></a><button class="toggle" aria-label="Menü öffnen" onclick="document.querySelector('nav .links').classList.toggle('open')">☰</button><div class="links"><a href="index.html">Startseite</a><a href="philosophie.html">Philosophie</a><a href="salon.html">Salon</a><a href="preise.html">Service & Preise</a><a href="team.html">Team</a><a href="jobs.html">Jobs</a><a href="index.html#kontakt">Kontakt</a></div></nav></header><main class="page"><div class="eyebrow">Unser Angebot</div><h1>Service und Preise</h1><p class="lead">Unsere Service- und Preistabelle</p><div class="content"><p>Der Salon deckt das ganze moderne Spektrum ab, vom klassischen Schnitt, über Färben, Wellen, Tönen, Frisieren auf Wunsch modern, klassisch oder innovativ.</p><p>Alle Stylingprodukte und Spezialshampoos sind im Preis enthalten.</p><p>Folgende Tabelle zeigt eine Übersicht der aktuellen Serviceangebote und Preise.</p><p>Gerne werden nach Absprache auch spezielle Stylings ausgeführt, z.B. Braut-Styling, Styling für Castings oder Fotografentermine.</p><p>Die Preise verstehen sich inklusive Mehrwertsteuer, sind transparent und kundenfreundlich.</p>
 <h2>Herren</h2><table class="price-table"><tr><td>Trockenhaarschnitt</td><td>37 EUR</td></tr><tr><td>Nasshaarschnitt</td><td>42 EUR</td></tr><tr><td>Grauservice mit Schnitt</td><td>58 EUR</td></tr></table>
 <h2>Damen</h2><h3>Kurzhaar</h3><table class="price-table"><tr><td>Waschen, Legen</td><td>37 EUR</td></tr><tr><td>Waschen, Föhnen</td><td>37 EUR</td></tr><tr><td>Waschen, Schneiden, Legen</td><td>62 EUR</td></tr><tr><td>Waschen, Schneiden, Föhnen</td><td>62 EUR</td></tr><tr><td>Dauerwelle mit Schnitt und Legen/Föhnen</td><td>99 EUR</td></tr><tr><td>Neuhaarschnitte (extra)</td><td>10 EUR</td></tr><tr><td>Haarkur zum Auswaschen (extra)</td><td>8 EUR</td></tr></table>
